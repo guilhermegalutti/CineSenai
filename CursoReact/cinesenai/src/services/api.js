@@ -1,5 +1,7 @@
 
+// Arquivo que contem as rotas para se comunicar com o backend
 
+// Token para login
 const getAuthHeaders = () => {
     const token = localStorage.getItem("token");
 
@@ -69,11 +71,53 @@ export const api = {
   salas: {
     listar: () => request("/api/salas"),
     buscarPorId: (id) => request(`/api/salas/${id}`),
-    criar: (sala) => request("/api/salas", method: "POST", body: JSON.stringify(sala)),
+    criar: (sala) => request("/api/salas", { method: "POST", body: JSON.stringify(sala) }),
     deletar: (id) => request(`/api/sala/${id}`, {method: "DELETE"}),
   },
 
   sessoes: {
-    
-  }
+    // listarPorFilme e listarPorData
+    listarPorFilme: (filmeId) => request(`/api/sessoes?filmeId=${filmeId}`),
+    listarPorData: (data) => request (`/api/sessoes?data=${data}`),
+    listarAssentos: (id) => request (`/api/sessoes/${id}/assentos`),
+    // buscarPorId, criar e deletar
+
+     buscarPorId: (id) => request (`/api/sessoes?sala=${id} `),
+     criar: (sessoes) => request (`/api/sessoes, {method: "POST", body: JSON.stringify(sessoes)}`),
+     deletar: (id) => request(`/api/sessoes/${id}`, {method: "DELETE"})
+  },
+  // avaliacoes 
+  // listar - `/api/filmes/${filmeId}/avaliacoes`
+  // criar - `/api/filmes/${filmeId}/avaliacoes`
+  avaliacoes : {
+    listar: (filmeId) => request(`/api/filmes/${filmeId}/avaliacoes`),
+    criar: (filmeId, avaliacoes) => request(`/api/filmes${filmeId}/avaliacoes`, {method: "POST", body: JSON.stringify(avaliacoes)})
+  },
+  // admin 
+  //listarReservas - '/api/admin/reservas'
+  //gerarRelatorio - '/api/admin/relatorios'
+  //promoverUsuario (PATCH) - /api/admin/usuario/${id}/promover
+  admin: {
+    listarReservas: () => request(`/api/admin/reservas`),
+    gerarRelatorio: () => request(`/api/admin/relatorios`),
+    promoverUsuarios: (id) => request(`/api/admin/usuario/${id}/promover`, {method: 'PATCH'}
+
+    )
+  },
+
+  reservas: {
+    listarMinhas: () => request("/api/reservas/minhas"),
+    cancelar: (id) => request(`/api/reservas/${id}`,{method: "DELETE"}
+
+    ),
+    criar: (sessaoId, assentoIds) =>
+            request(
+                '/api/reservas',
+                {
+                    method: "POST",
+                    body: JSON.stringify({ sessaoId, assentoIds })
+                }
+            )
+    }
+
 };
