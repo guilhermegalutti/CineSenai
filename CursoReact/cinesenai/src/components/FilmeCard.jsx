@@ -1,4 +1,6 @@
-export const FilmeCard = ({ titulo, genero, duracaoMinutos, urlPoster, descricao }) => {
+import { Link } from "react-router-dom";
+
+export const FilmeCard = ({ id, titulo, genero, duracaoMinutos, urlPoster, descricao }) => {
     return (
         <div className="movie-card glass glass-hover">
          {/* <div className="movie-poster-wrapper">
@@ -21,7 +23,7 @@ export const FilmeCard = ({ titulo, genero, duracaoMinutos, urlPoster, descricao
          <p className="movie-description">{descricao}</p>
          <div className="movie-meta movie-meta--bottom">
          <span>{duracaoMinutos} min</span>
-         <span className="movie-details-link">Ver detalhes &gt;</span>
+         <Link to=  {`/filmes/${id}`}  className="movie-details-link">Ver detalhes &gt;</Link>
        </div>
         
          </div>
