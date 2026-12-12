@@ -62,5 +62,5 @@ export const ContadorIngressos = () => {
 
             <button className="btn btn-primary" onClick={limpar}>Limpar</button>
         </div>
-    )
-}
+    );
+};

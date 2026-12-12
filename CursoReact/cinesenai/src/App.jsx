@@ -1,27 +1,46 @@
 
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
 import { Rodape } from "./components/Rodape"
-import DetalheFilme from "./pages/DetalheFilme"
-import Login from "./pages/Login";
-import Sessoes from "./pages/Sessoes";
+import { DetalheFilme } from "./pages/DetalheFilme"   
+import { Login } from "./pages/Login";
+import { Sessoes } from "./pages/Sessoes"
+import { AuthProvider } from "./context/AuthContext"
+import { ProtectedRoute } from './components/ProtectedRoute'; 
+import { ReservaAssentos } from './pages/ReservaAssentos';
+import { MinhasReservas }  from './pages/MinhasReservas';
 
 function App() {
 
   return (
     <BrowserRouter>
-      <Navbar />
+      <AuthProvider>
+        <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/filmes/:id" element={<DetalheFilme />} />
-        <Route path="*" element={<Home />} />
-        <Route path="/Login" element={<Login />} />
-        <Route path="/sessoes" element={<Sessoes />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/filmes/:id" element={<DetalheFilme />} />
+          <Route path="*" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/sessoes" element={<Sessoes />} />
+   
+<Route path="/admin" element={
+  <ProtectedRoute somenteAdmin><h1 className="container">Em breve</h1></ProtectedRoute>
+} />
+<Route path="/reservas/nova/:sessaoId" element={
+  <ProtectedRoute><ReservaAssentos /></ProtectedRoute>
+} />
 
-      <Rodape />
+<Route path="/minhas-reservas" element={
+  <ProtectedRoute><MinhasReservas /></ProtectedRoute>
+} />
+        </Routes>
+
+
+        <Rodape />
+      </AuthProvider>
     </BrowserRouter>
   );
 }
